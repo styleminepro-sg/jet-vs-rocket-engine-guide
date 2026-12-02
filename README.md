@@ -2,10 +2,6 @@
 
 An interactive single-page web application exploring jet and rocket engine fundamentals, fuel compositions, and flight performance.
 
-## Live Demo
-[Launch Aerospace Engine Hub](https://styleminepro-sg.github.io/aerospace-engine-hub/)
-
-*(Note: If you keep the repository named `web-project-01`, use `https://styleminepro-sg.github.io/web-project-01/` instead.)*
 
 ## Features
 * **Meet the engines** — Jet and rocket engine fundamentals with key specifications
