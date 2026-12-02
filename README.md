@@ -1,17 +1,22 @@
-# Aerospace Engine Hub
+# Aerospace Engine Guide
 
-An interactive single-page web application exploring jet and rocket engine fundamentals, fuel compositions, and flight performance.
-
+An interactive introduction to jet and rocket engines, their fuels, and basic flight-performance concepts.
 
 ## Features
-* **Meet the engines** — Jet and rocket engine fundamentals with key specifications
-* **Plan a flight** — Real-time fuel and landing time calculator with an interactive SVG flight path
-* **Inside the tank** — Fuel composition breakdown for Jet A-1, RP-1, and liquid methane
-* **Side by side** — Comparison table of jet vs. rocket performance traits
-* **Unit switcher** — Toggle between metric and imperial units with saved preferences
 
-## Usage
-Open `index.html` directly in any modern web browser. No build step or dependencies are required (only an internet connection on first load for Google Fonts).
+- Compare jet and rocket engine fundamentals
+- Explore common fuel compositions
+- Use an interactive flight-planning illustration and calculator
+- Switch between metric and imperial units
 
-## Disclaimer
-All figures are typical ranges used for educational and learning purposes and do not represent official engineering design or certification data.
+## Run locally
+
+Open `index.html` in a modern browser. No build step is required. Google Fonts may need an internet connection.
+
+## Educational note
+
+Figures are typical illustrative ranges for learning. They are not official design data, operating instructions, or engineering certification information.
+
+## Upcoming projects
+
+More projects are in development. Updates will be shared here as new work is ready.
