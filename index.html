@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aerospace Engine Hub: Jet meets Rocket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2B2340;--ink2:#5B5275;--sakura:#FF8FB1;--blush:#FFF0F5;--sky:#8CC8FF;--mist:#EAF5FF;--butter:#FFE8A3;--lilac:#CDBBFF}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Arial Rounded MT Bold",system-ui,sans-serif;background:#fff;color:var(--ink);line-height:1.65}
+h1,h2,.tab,thead th{font-family:"Mochiy Pop One","Arial Rounded MT Bold",system-ui,sans-serif;font-weight:400}
+.wrap{max-width:980px;margin:0 auto;padding:22px 20px 56px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero{position:relative;border:3px solid var(--ink);border-radius:6px 28px 6px 28px;padding:34px 28px 30px;background:radial-gradient(circle,#FFC2D6 1.3px,transparent 1.7px) 0 0/14px 14px,var(--blush);box-shadow:6px 6px 0 var(--ink)}
+h1{font-size:clamp(36px,7vw,62px);line-height:1.08;margin-bottom:8px}
+.hero p.sub{max-width:46ch;color:var(--ink2);font-size:17px}
+.sfx{position:absolute;top:14px;right:22px;font-family:"Mochiy Pop One",sans-serif;font-size:clamp(28px,5vw,44px);color:var(--sakura);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;transform:rotate(9deg)}
+.talk{display:flex;flex-wrap:wrap;gap:26px 22px;margin-top:26px}
+.bub{position:relative;max-width:310px;padding:12px 16px;background:#fff;border:3px solid var(--ink);border-radius:22px;font-weight:500}
+.bub::after{content:"";position:absolute;bottom:-11px;left:30px;width:16px;height:16px;background:#fff;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.bub.r::after{left:auto;right:30px}
+.who{display:inline-block;padding:0 10px;margin-bottom:4px;border:2px solid var(--ink);border-radius:999px;font-size:13px;font-weight:700;background:var(--sky)}
+.r .who{background:var(--sakura)}
+.hero .bub{animation:pop .55s cubic-bezier(.3,1.6,.5,1) both}
+.hero .bub.r{animation-delay:.4s}
+@keyframes pop{from{opacity:0;transform:scale(.7) rotate(-3deg)}}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}.units{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;margin-top:28px;font-weight:700;font-size:14px}.units .tab{padding:5px 14px;font-size:13px}
+.tab{appearance:none;border:3px solid var(--ink);background:#fff;color:var(--ink);padding:9px 18px;border-radius:999px;font-size:14px;cursor:pointer}
+.tab:hover{background:var(--blush)}
+.tab[aria-selected=true],.tab[aria-pressed=true]{background:var(--butter);box-shadow:3px 3px 0 var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.panel{border:3px solid var(--ink);border-radius:6px 24px 6px 24px;padding:24px;background:#fff;box-shadow:5px 5px 0 var(--ink)}
+.panel.jet{background:var(--mist)}.panel.rkt{background:var(--blush)}
+.panel h2{font-size:24px;line-height:1.2;margin-bottom:12px}
+.panel p{max-width:62ch;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.chip{border:2.5px solid var(--ink);border-radius:14px;background:#fff;padding:6px 14px}
+.chip small{display:block;font-size:12px;color:var(--ink2);line-height:1.3}
+.chip strong{font-size:18px;font-weight:700}
+ol.steps{list-style:none;counter-reset:s;display:grid;gap:8px;padding:0}
+ol.steps li{counter-increment:s;display:flex;gap:10px;align-items:baseline}
+ol.steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--butter);border:2px solid var(--ink);display:grid;place-items:center;font:700 12px/1 system-ui}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:14px}
+input{display:block;width:100%;margin-top:4px;padding:9px 12px;border:2.5px solid var(--ink);border-radius:12px;font:inherit;font-weight:500;background:#fff;color:var(--ink)}
+.route{width:100%;height:auto;margin-top:4px}
+.ends{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px}
+.gauge{display:flex;height:22px;border:3px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+.gauge i{display:block;height:100%;transition:width .4s}
+.b{background:var(--sakura)}.rs{background:var(--butter)}.s{background:var(--sky)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin-top:8px;color:var(--ink2)}
+.key i,.sw{display:inline-block;width:12px;height:12px;border:2px solid var(--ink);border-radius:50%;margin-right:6px;vertical-align:-1px}
+.verdict{margin-top:16px;padding:12px 16px;border:3px solid var(--ink);border-radius:18px;font-weight:700;background:var(--mist)}
+.verdict.bad{background:var(--blush)}
+.seg{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.ribbon{display:flex;height:46px;border:3px solid var(--ink);border-radius:14px;overflow:hidden}
+.ribbon i{display:block;height:100%}
+.ribbon i+i{border-left:2px solid var(--ink)}
+.legend{list-style:none;padding:0;margin-top:14px}
+.legend li{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:2px dashed #cfc6e6}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:2px dashed #cfc6e6}
+thead th{font-size:17px;border-bottom:3px solid var(--ink)}
+thead th:nth-child(2){background:var(--mist)}thead th:nth-child(3){background:var(--blush)}
+tbody th{font-weight:700;width:28%}
+.bub.solo{margin-top:26px;max-width:420px}
+footer{margin-top:34px;font-size:13px;color:var(--ink2);text-align:center}
+@media (max-width:440px){.fields{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.hero .bub{animation:none}.gauge i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <span class="sfx" aria-hidden="true">ドキッ</span>
+  <h1>Jet meets Rocket</h1>
+  <p class="sub">Learn how both engines work, plan a flight, and see what is really burning in the tank.</p>
+  <div class="talk">
+    <div class="bub"><span class="who">Jet</span><br>I’m landing at six. Want to join me?</div>
+    <div class="bub r"><span class="who">Rocket</span><br>Sure. I’ll land on my tail.</div>
+  </div>
+</header>
+
+<div class="units" role="group" aria-label="Unit system"><span>Units</span><button class="tab" data-s="met">Metric</button><button class="tab" data-s="imp">Imperial</button></div>
+
+<div class="tabs" role="tablist" aria-label="Sections">
+  <button class="tab" role="tab" id="t-meet" aria-controls="meet" aria-selected="true">Meet the engines</button>
+  <button class="tab" role="tab" id="t-plan" aria-controls="plan" aria-selected="false">Plan a flight</button>
+  <button class="tab" role="tab" id="t-tank" aria-controls="tank" aria-selected="false">Inside the tank</button>
+  <button class="tab" role="tab" id="t-match" aria-controls="match" aria-selected="false">Side by side</button>
+</div>
+
+<section id="meet" role="tabpanel" aria-labelledby="t-meet">
+  <div class="two">
+    <article class="panel jet">
+      <h2>Jet engine</h2>
+      <div class="bub" style="margin-bottom:22px"><span class="who">Jet</span><br>I borrow my oxygen from the sky, so I can’t follow you to space.</div>
+      <p>A jet engine pulls in air, squeezes it, burns fuel in it, and uses the hot exhaust to push the plane forward. A high bypass ratio sends most of the air around the core, which saves fuel.</p>
+      <div class="chips">
+        <div class="chip"><small>Cruise altitude</small><strong data-q="alt:35000"></strong></div>
+        <div class="chip"><small>Single-aisle burn</small><strong>about <span data-q="flow:750"></span></strong></div>
+      </div>
+      <ol class="steps">
+        <li>Intake pulls air in</li><li>Compressor squeezes it</li><li>Combustor burns fuel in it</li><li>Turbine powers the compressor</li><li>Nozzle pushes the exhaust out</li>
+      </ol>
+    </article>
+    <article class="panel rkt">
+      <h2>Rocket engine</h2>
+      <div class="bub r" style="margin-bottom:22px"><span class="who">Rocket</span><br>I pack my own oxygen. Altitude is just a number to me.</div>
+      <p>A rocket engine pumps fuel and an oxidizer into a combustion chamber, burns them at high pressure, and accelerates the exhaust through a nozzle. It carries its own oxidizer, so it works in a vacuum.</p>
+      <div class="chips">
+        <div class="chip"><small>Specific impulse</small><strong>300 to 450 s</strong></div>
+        <div class="chip"><small>Thrust to weight</small><strong>100:1 or more</strong></div>
+      </div>
+      <ol class="steps">
+        <li>Pumps feed fuel and oxidizer</li><li>Chamber burns them under pressure</li><li>Nozzle speeds up the exhaust</li>
+      </ol>
+      <p style="margin-top:14px">Common pairs: RP-1 with liquid oxygen, methane with liquid oxygen, hydrogen with liquid oxygen.</p>
+    </article>
+  </div>
+</section>
+
+<section id="plan" role="tabpanel" aria-labelledby="t-plan" hidden>
+  <div class="calc">
+    <div class="panel" id="inputs">
+      <h2>Flight details</h2>
+      <div class="fields">
+        <label>Distance (<span data-u="d"></span>)<input id="dist" type="number" value="3000" min="1"></label>
+        <label>Ground speed (<span data-u="v"></span>)<input id="spd" type="number" value="500" min="1"></label>
+        <label>Fuel on board (<span data-u="f"></span>)<input id="fuel" type="number" value="5500" min="1"></label>
+        <label>Burn rate (<span data-u="b"></span>)<input id="burn" type="number" value="750" min="1"></label>
+        <label>Reserve (min)<input id="resv" type="number" value="45" min="0"></label>
+        <label>Departure time<input id="dep" type="time" value="09:00"></label>
+      </div>
+      <p>Results update as you type. Reserve is the fuel you keep untouched for the landing.</p>
+    </div>
+    <div class="panel jet">
+      <h2>Your path</h2>
+      <div class="ends"><span id="dep-l"></span><span id="land-l"></span></div>
+      <svg class="route" viewBox="0 0 300 100" role="img" aria-label="Flight path from departure to landing, filled as far as your fuel reaches">
+        <path d="M24 78Q150 -14 276 78" fill="none" stroke="#2B2340" stroke-opacity=".35" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+        <path id="done" d="M24 78Q150 -14 276 78" fill="none" stroke="#FF8FB1" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="24" cy="78" r="7" fill="#fff" stroke="#2B2340" stroke-width="3"/>
+        <circle cx="276" cy="78" r="7" fill="#fff" stroke="#2B2340" stroke-width="3"/>
+        <g id="mk"><circle r="10" fill="#FFE8A3" stroke="#2B2340" stroke-width="3"/><text y="4" text-anchor="middle" font-size="12" fill="#2B2340">♡</text></g>
+      </svg>
+      <div class="chips">
+        <div class="chip"><small>Time to land</small><strong id="c-time">–</strong></div>
+        <div class="chip"><small>Lands at</small><strong id="c-land">–</strong></div>
+        <div class="chip"><small>Fuel left</small><strong id="c-left">–</strong></div>
+        <div class="chip"><small>Range with reserve</small><strong id="c-range">–</strong></div>
+      </div>
+      <div class="gauge" role="img" aria-label="Tank split into fuel burned, reserve, and spare"><i class="b" id="gb"></i><i class="rs" id="gr"></i><i class="s" id="gs"></i></div>
+      <div class="key" id="key"></div>
+      <div class="verdict" id="verdict" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="tank" role="tabpanel" aria-labelledby="t-tank" hidden>
+  <div class="panel">
+    <h2>What’s in the tank</h2>
+    <div class="seg" role="group" aria-label="Choose a fuel">
+      <button class="tab" data-f="jet">Jet A-1</button>
+      <button class="tab" data-f="rp1">RP-1</button>
+      <button class="tab" data-f="ch4">Liquid methane</button>
+    </div>
+    <div class="ribbon" id="rib" role="img"></div>
+    <ul class="legend" id="leg"></ul>
+    <div class="chips" id="facts"></div>
+    <p id="note"></p>
+  </div>
+</section>
+
+<section id="match" role="tabpanel" aria-labelledby="t-match" hidden>
+  <div class="panel">
+    <h2>Jet and Rocket, side by side</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Trait</th><th scope="col">Jet</th><th scope="col">Rocket</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Needs outside air</th><td>Yes</td><td>No</td></tr>
+          <tr><th scope="row">Oxidizer</th><td>Oxygen from the air</td><td>Carried on board</td></tr>
+          <tr><th scope="row">Specific impulse</th><td>Thousands of seconds (counting fuel only)</td><td>300 to 450 s</td></tr>
+          <tr><th scope="row">Thrust to weight</th><td>About 5:1 to 8:1</td><td>About 70:1 to 180:1</td></tr>
+          <tr><th scope="row">Operating altitude</th><td>Up to about <span data-q="alt:45000"></span></td><td>Sea level to vacuum</td></tr>
+          <tr><th scope="row">Burn time</th><td>Hours</td><td>Minutes</td></tr>
+          <tr><th scope="row">Typical fuel</th><td>Jet A-1</td><td>RP-1, methane, or hydrogen</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="bub solo"><span class="who">Jet</span><br>We’re good at different jobs. I win on endurance, and you win on thrust and altitude.</div>
+  </div>
+</section>
+
+<footer>Figures are typical ranges for learning, not design data.</footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const tabs=$$('[role=tab]');
+function show(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);$('#'+x.getAttribute('aria-controls')).hidden=!on});if(t.id==='t-plan')calc()}
+tabs.forEach((t,i)=>{t.onclick=()=>show(t);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){const n=tabs[(i+k+tabs.length)%tabs.length];n.focus();show(n)}}});
+
+const g=id=>parseFloat($('#'+id).value);
+const n=x=>Math.round(x).toLocaleString('en-US');
+const clock=m=>{const d=Math.floor(m/1440);m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60;return (h%12||12)+':'+String(mm).padStart(2,'0')+' '+(h<12?'AM':'PM')+(d?' (+'+d+'d)':'')};
+function calc(){
+  const uf=UN[U].f,ud=UN[U].d;
+  const d=g('dist'),v=g('spd'),f=g('fuel'),r=g('burn'),rm=g('resv'),vd=$('#verdict');
+  if(!(d>0&&v>0&&f>0&&r>0&&rm>=0)){vd.textContent='Enter a distance, speed, fuel, and burn rate above zero.';vd.className='verdict bad';return}
+  const t=d/v,burn=t*r,res=r*rm/60,left=f-burn,spare=left-res,range=Math.max(0,(f-res)/r*v),mins=Math.round(t*60);
+  const [dh,dm]=($('#dep').value||'09:00').split(':').map(Number),dep=dh*60+dm;
+  $('#c-time').textContent=Math.floor(mins/60)+' h '+mins%60+' min';
+  $('#c-land').textContent=clock(dep+mins);
+  $('#c-left').textContent=n(Math.max(0,left))+' '+uf;
+  $('#c-range').textContent=n(range)+' '+ud;
+  $('#dep-l').textContent='Depart '+clock(dep);
+  $('#land-l').textContent='Land '+clock(dep+mins);
+  const b=Math.min(burn,f),rs=Math.min(res,f-b),sp=Math.max(0,f-b-rs);
+  $('#gb').style.width=b/f*100+'%';$('#gr').style.width=rs/f*100+'%';$('#gs').style.width=sp/f*100+'%';
+  $('#key').innerHTML='<span><i class="b"></i>Burned '+n(b)+' '+uf+'</span><span><i class="rs"></i>Reserve '+n(rs)+' '+uf+'</span><span><i class="s"></i>Spare '+n(sp)+' '+uf+'</span>';
+  const fr=Math.min(1,Math.max(0,(f-res)/burn));
+  try{const p=$('#done'),len=p.getTotalLength();p.style.strokeDasharray=fr*len+' '+len;const pt=p.getPointAtLength(fr*len);$('#mk').setAttribute('transform','translate('+pt.x+' '+pt.y+')')}catch(e){}
+  if(spare>=0){vd.className='verdict';vd.textContent='Landing looks good. You touch down at '+clock(dep+mins)+' with '+n(left)+' '+uf+' left, '+n(spare)+' '+uf+' above your reserve.'}
+  else{vd.className='verdict bad';vd.textContent='Not enough fuel. You’d reach your reserve about '+n(d-range)+' '+ud+' short of the runway. Add '+Math.ceil(-spare).toLocaleString('en-US')+' '+uf+' or shorten the trip.'}
+}
+$('#inputs').addEventListener('input',calc);
+
+const COL=['#FF8FB1','#8CC8FF','#FFE8A3','#CDBBFF'];
+const FUELS={
+  jet:{c:[['Paraffins',58],['Naphthenes',22],['Aromatics',18],['Additives and trace',2]],f:[['Burns with','Air from the intake'],['Energy','18,500 BTU/lb','43 MJ/kg'],['Density','6.7 lb/gal','0.80 kg/L']],note:'A typical mix that shifts by refinery and batch. The spec caps aromatics at 25%, and additives are measured in parts per million.'},
+  rp1:{c:[['Paraffins',55],['Naphthenes',41],['Aromatics',3],['Olefins and sulfur',1]],f:[['Burns with','Liquid oxygen'],['Energy','18,500 BTU/lb','43 MJ/kg'],['Density','6.8 lb/gal','0.81 kg/L']],note:'RP-1 is refined kerosene with sulfur capped at 30 ppm, so it burns cleaner and leaves less residue in engine cooling channels.'},
+  ch4:{c:[['Methane',97],['Ethane',2],['Nitrogen and other',1]],f:[['Burns with','Liquid oxygen'],['Energy','21,500 BTU/lb','50 MJ/kg'],['Density','3.5 lb/gal','0.42 kg/L']],note:'Cooled to about @T to become a liquid. It makes less soot than kerosene, which helps engines get reused, but it is less dense, so tanks are bigger.'}
+};
+let cur='jet';
+function fuel(k){
+  cur=k;const F=FUELS[k];
+  $$('.seg .tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===k));
+  $('#rib').innerHTML=F.c.map((x,i)=>'<i style="width:'+x[1]+'%;background:'+COL[i]+'"></i>').join('');
+  $('#rib').setAttribute('aria-label',F.c.map(x=>x[0]+' '+x[1]+'%').join(', '));
+  $('#leg').innerHTML=F.c.map((x,i)=>'<li><span><i class="sw" style="background:'+COL[i]+'"></i>'+x[0]+'</span><strong>'+x[1]+'%</strong></li>').join('');
+  $('#facts').innerHTML=F.f.map(x=>'<div class="chip"><small>'+x[0]+'</small><strong>'+(U==='imp'?x[1]:x[2]||x[1])+'</strong></div>').join('');
+  $('#note').textContent=F.note.replace('@T',U==='imp'?'−260 °F':'−162 °C');
+}
+$$('.seg .tab').forEach(b=>b.onclick=()=>fuel(b.dataset.f));
+
+const K={dist:1.609344,spd:1.609344,fuel:3.785411784,burn:3.785411784};
+const UN={imp:{d:'mi',v:'mph',f:'gal',b:'gal/h'},met:{d:'km',v:'km/h',f:'L',b:'L/h'}};
+let U='imp';
+const Q={alt:v=>U==='met'?n(Math.round(v*.3048/100)*100)+' m':n(v)+' ft',flow:v=>U==='met'?n(Math.round(v*3.785411784/10)*10)+' L/h':n(v)+' gal/h'};
+function setU(u,fresh){
+  if(!fresh&&u!==U)Object.keys(K).forEach(id=>{const x=g(id);if(x>0)$('#'+id).value=Math.round(u==='met'?x*K[id]:x/K[id])});
+  U=u;
+  $$('[data-u]').forEach(e=>e.textContent=UN[u][e.dataset.u]);
+  $$('[data-q]').forEach(e=>{const[t,v]=e.dataset.q.split(':');e.textContent=Q[t](+v)});
+  $$('.units .tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===u));
+  fuel(cur);calc();
+  try{localStorage.setItem('units',u)}catch(e){}
+}
+$$('.units .tab').forEach(b=>b.onclick=()=>setU(b.dataset.s));
+let u0;try{u0=localStorage.getItem('units')}catch(e){}
+u0=u0||(/^en-US/.test(navigator.language)?'imp':'met');
+if(u0==='met')Object.entries({dist:5000,spd:800,fuel:20000,burn:2800}).forEach(([k,v])=>$('#'+k).value=v);
+setU(u0,true);
+</script>
+</body>
+</html>
