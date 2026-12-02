@@ -13,18 +13,3 @@ A single-file web app for learning about aircraft and rocket engines, planning f
 ## How to use
 
 Open `index.html` in any browser. No build step, no dependencies, no internet required after the first load (Google Fonts loads from the web).
-
-## Live demo
-
-https://yourusername.github.io/aerospace-engine-hub/
-
-## Upload to GitHub Pages
-
-1. Create a new repository on github.com
-2. Upload `index.html` and `README.md`
-3. Go to Settings → Pages → Source: main branch, root folder → Save
-4. Your site goes live at the URL above within a minute
-
-## Figures
-
-All numbers are typical ranges used for learning purposes and are not design or certification data.
